@@ -1,0 +1,123 @@
+nama cristianto tri arthurito
+panggilan cris atau arthur
+Saya adalah lulusan S1 Teknik Informatika dari Universitas Kristen Maranatha dengan ipk 3.67 predikat cumlaude. Sebagai seseorang yang sangat menyukai pemrograman dan pengembangan web, saya selalu antusias untuk mengeksplorasi teknologi terbaru. Kemampuan beradaptasi yang baik dan rasa ingin tahu yang tinggi membantu saya untuk menghadapi berbagai tantangan di dunia teknologi yang terus berkembang.
+pengalaman
+Trainee Bootcamp di Red Team Cyberwolves Academy #5, pada Apr 2025 - Jun 2025 (3 bulan), •  Mengikuti pelatihan intensif selama beberapa minggu yang berfokus pada simulasi serangan nyata, mencakup OSINT, scanning, exploitation, dan post-exploitation. Terlibat dalam praktik penetration testing terhadap website dan aplikasi Android, serta pelatihan di platform Hacktrace Ranges. Mengasah keterampilan Nmap, Metasploit, scripting (Python/Bash), dan penulisan laporan keamanan profesional.
+Information Technology Staff di PT. Yakin Sukses Indonesia (Yessindo) pada Feb 2025 - Mei 2025 (4 bulan)
+•  Sebagai anggota Staf TI, tanggung jawab utama saya mencakup pengembangan dan peningkatan sistem yang disesuaikan untuk memenuhi kebutuhan perusahaan, memastikan kelancaran dan efisiensi operasi di seluruh departemen. Saya bekerja sama dengan para pemangku kepentingan untuk merancang, mengimplementasikan, dan mengoptimalkan solusi perangkat lunak yang meningkatkan proses bisnis dan produktivitas. 
+•  Selain itu, saya bertanggung jawab untuk memelihara dan mengelola perangkat elektronik dan infrastruktur TI perusahaan. Hal ini termasuk mengawasi instalasi, konfigurasi, dan pemecahan masalah perangkat keras dan perangkat lunak, memastikan semuanya berjalan secara efisien dan aman. Peran saya juga melibatkan pembaruan rutin dan pemeliharaan preventif untuk meminimalkan waktu henti dan memaksimalkan kinerja. 
+•  Dengan fokus yang kuat pada pengembangan sistem dan manajemen perangkat keras, saya berkontribusi untuk memastikan bahwa sumber daya teknologi perusahaan terpelihara dengan baik, aman, dan selaras dengan tujuan organisasi.
+Full Stack Developer di Magang, PT. Solusi Tiga Selaras pada Nov 2024 - Jan 2025 (3 bulan)
+•  Mengembangkan berbagai layanan mikro untuk perusahaan berskala nasional seperti Adira Finance (sistem manajemen kredit) dan Eiger (platform B2B untuk distributor) dengan menggunakan Next.js untuk frontend dan laravel untuk backend, dengan fokus pada skalabilitas dan keamanan sistem. 
+•  Membangun dan mengelola situs web profil perusahaan yang dinamis menggunakan WordPress Headless CMS dan Next.js, menerapkan praktik terbaik SEO untuk meningkatkan visibilitas produk dan layanan perusahaan di mesin pencari. 
+•  Merancang arsitektur basis data yang dapat diskalakan menggunakan PostgreSQL, mengimplementasikan pengoptimalan kueri dan pengindeksan untuk menangani transaksi data dalam jumlah besar, dan menerapkan strategi caching menggunakan Redis untuk meningkatkan kinerja sistem. 
+•  Menerapkan sistem otentikasi dan otorisasi yang aman menggunakan JWT dan OAuth2 untuk melindungi data klien yang sensitif, dan menerapkan sistem pencatatan dan pemantauan menggunakan ELK Stack untuk pemantauan kinerja aplikasi secara real-time. 
+•  Berkolaborasi dengan tim UI/UX dalam mengembangkan komponen yang dapat digunakan kembali menggunakan TailwindCSS dan Material-UI, untuk memastikan konsistensi desain dan kinerja yang optimal di berbagai perangkat dan browser.
+Information Technology Support Role di Universitas Kristen Maranatha pada Jul 2022 - Jan 2025 (2 tahun 7 bulan) 
+•  Mengelola infrastruktur TI di laboratorium komputer, termasuk pemeliharaan perangkat keras, instalasi perangkat lunak, dan pemecahan masalah sistem operasi untuk memastikan 40+ komputer berfungsi secara optimal. 
+•  Memberikan dukungan teknis kepada mahasiswa dan dosen dalam penggunaan perangkat lunak seperti Visual Studio, Eclipse, MySQL, dan alat pemrograman lainnya untuk mendukung kegiatan praktikum. 
+•  Berkolaborasi dengan tim dosen dalam mempersiapkan lingkungan pengembangan dan tools yang dibutuhkan sesuai dengan kurikulum mata kuliah pemrograman, basis data, dan jaringan. 
+•  Menerapkan sistem monitoring dan backup secara berkala untuk menjaga keamanan data dan menjamin ketersediaan sumber daya laboratorium komputer.
+Web Developer di WIT (Startup Company in Bandung) pada Sep 2023 - Jun 2024 (10 bulan), •  Membangun sistem layanan mikro internal perusahaan menggunakan Laravel sebagai backend dan frontend, termasuk modul HRIS (absensi, permohonan cuti, pengumpulan data karyawan) dan sistem inventaris kantor yang terintegrasi. 
+•  Mengembangkan REST API yang dapat diskalakan dan dapat digunakan kembali dengan Laravel untuk mendukung komunikasi antar layanan, serta mengimplementasikan otentikasi JWT untuk keamanan sistem. 
+•  Merancang dan mengembangkan antarmuka yang responsif, dengan fokus pada pengalaman pengguna untuk memudahkan karyawan dalam mengakses layanan internal seperti pengajuan cuti dan pencatatan inventaris. 
+•  Mengoptimalkan performa aplikasi melalui implementasi Redis caching, sistem antrian untuk proses latar belakang, dan lazy loading untuk menangani data karyawan dan inventaris dalam jumlah besar. 
+•  Menerapkan clean code dan pola desain seperti Repository Pattern dan Service Layer untuk memudahkan pemeliharaan dan pengembangan fitur baru. Melakukan tinjauan kode dan pengujian unit untuk menjaga kualitas kode. 
+•  Berkolaborasi dengan tim HR dan General Affair dalam menganalisa kebutuhan bisnis dan mengimplementasikan fitur-fitur baru yang sesuai dengan alur kerja perusahaan, seperti sistem persetujuan permohonan cuti dan pelacakan inventaris.
+Anggota Divisi Akademik pada organisasi fakultas SEMAFIT, Universitas Kristen Maranatha Feb 2023 - Sep 2023 (8 bulan)
+•  Mengkoordinasikan acara-acara pendidikan seperti seminar, lokakarya, dan sesi pelatihan yang bertujuan untuk meningkatkan pemahaman tentang subjek akademis dan teknis dalam bidang Teknologi Informasi. 
+•  Menyebarkan undangan kepada para ahli atau profesional dari bidang tertentu untuk memberikan ceramah atau pidato kepada para anggota. 
+•  Mengadakan kontes atau kompetisi akademis untuk memotivasi anggota agar dapat mengaplikasikan kemampuannya dalam arena yang kompetitif.
+Asisten Dosen di Universitas Kristen Maranatha Sep 2022 - Jan 2023 (5 bulan)
+  Berperan sebagai asisten dosen untuk mata kuliah web dasar, memberikan dukungan dan bimbingan kepada mahasiswa yang menghadapi kesulitan. 
+•  Terlibat sebagai asisten pengajar untuk mata kuliah web dasar, menawarkan bantuan dan bimbingan kepada siswa yang mungkin menghadapi kesulitan dalam perjalanan belajar mereka. 
+•  Berkolaborasi dengan instruktur utama untuk mengembangkan materi tambahan dan kegiatan interaktif yang memenuhi kebutuhan pembelajaran yang beragam. 
+•  Memberikan konsultasi perorangan dan umpan balik yang konstruktif untuk mengatasi masalah siswa secara individu dan meningkatkan pemahaman mereka tentang konsep web dasar.
+Lisensi & sertifikasi
+MikroTik Certified Network Associate
+Mikrotik
+Nov 2023 - Nov 2026
+Keahlian
+Basis Data
+Pemrograman
+Pemrograman Python
+Bahasa Pemrograman
+Sistem Git
+JSON
+Bahasa SQL
+API
+Pengalaman Pengguna
+Antarmuka Pengguna
+Analisis
+Perbaikan
+Troubleshooting
+Dukungan Teknis
+IT Technical Support
+Web Development
+Software Development
+ERP Software
+Wordpress CMS
+MySQL
+PHP Programming
+PhpMyAdmin
+Laravel Framework
+Project Management
+Information Technology
+Bahasa
+Indonesian Language
+English
+PENCAPAIAN
+o 3rdPlaceinWebDesignCompetition,UniversitasAtmaJayaYogyakarta 2021 o FinalisinWebDesignCompetition,UniversitasAtmaJayaYogyakarta 2022 o 1stRunnerUpWebDevelopment,UniversitasKristenSatwaWacana 2023 o 1stPlaceinWebDevelopment,SatwaWacanaChristianUniversity 2024
+KETERAMPILAN
+Keterampilan Teknis
+   o PengembanganWebFrontEnddanBackEndTingkatMenengah.
+o Kemahiran dalam membuat antarmuka pengguna yang menarik secara visual dan responsif menggunakan HTML, CSS, PHP, dan JavaScript dan mengembangkan logika sisi server, basis data, dan API untuk mendukung fungsionalitas aplikasi web.
+o TingkatmenengahdalamMSSQL,MySQL
+o Kemahiran dalam bekerja dengan basis data relasional, memungkinkan penyimpanan dan
+pengambilan data yang efektif
+o MicrosoftOfficeSuite
+o Kompetensi dalam menggunakan perangkat Microsoft Office seperti Word, Excel, dan PowerPoint
+untuk berbagai tugas bisnis.
+o PenetrationTesting&RedTeamSimulation
+o Pengalaman melakukan scanning, enumeration, eksploitasi, dan emulasi serangan terhadap sistem
+internal maupun eksternal, termasuk Active Directory dan aplikasi web/Android.
+o Post-Exploitation&PrivilegeEscalation
+o Pemahaman terhadap teknik pasca-akses seperti privilege escalation, persistence, dan lateral
+movement untuk menilai dampak pelanggaran sistem.
+o OpenSourceIntelligence(OSINT)
+o Kemampuan mengumpulkan informasi target menggunakan Shodan, Whois, Google Dorking, dan
+DNS enumeration.
+o Scripting&AutomasiKeamanan
+o MenulisskripPythondanBashuntukautomasienumerasi,eksploitasi,danpembuatanpayload.
+o PenguasaanToolsKeamananSiber:
+o Terbiasa menggunakan Kali Linux, Burp Suite, Wireshark, dan John the Ripper dalam simulasi
+serangan.
+o PelaporanKeamanan:
+o Menyusunlaporanhasilujipenetrasi,mencakuptemuankerentanan,analisisrisiko,danrekomendasi
+mitigasi.
+Keterampilan Non-Teknis
+o PemecahanMasalah(ProblemSolving).
+o Kemampuan menganalisis situasi secara logis dan menemukan solusi efektif, terutama saat
+menghadapi sistem yang kompleks atau kerentanan keamanan
+o KomunikasiEfektif
+o Kemampuan menyampaikan ide, laporan teknis, dan temuan kerentanan dengan jelas kepada tim
+teknis maupun non-teknis, baik secara lisan maupun tertulis.
+o KerjaSamaTim(Teamwork)
+o Mampu bekerja sama dalam tim proyek, baik sebagai anggota maupun pemimpin, terutama saat
+melakukan simulasi serangan Red Team atau pengembangan perangkat lunak bersama.
+o ManajemenWaktu
+o Mampumengaturprioritasdanmenyelesaikantugastepatwaktu,terutamaketikamenanganiberbagai
+proyek atau uji penetrasi dengan deadline ketat.
+o Adaptabilitas
+o Fleksibeldalammenghadapiperubahanteknologi,toolbaru,atautantanganmendadakselamaproses
+pengujian dan pengembangan sistem.
+o EtikaProfesional&TanggungJawab
+o Menjaga kerahasiaan data, bertindak sesuai dengan prinsip etika dalam praktik keamanan siber dan
+tidak menyalahgunakan informasi yang ditemukan.
+o KemampuanBelajarMandiri
+o Terbiasa mencari dan mempelajari informasi baru secara otodidak untuk mengikuti perkembangan
+teknologi dan ancaman siber terkini.
+LinkedIn – Cristianto Tri Arthurito
+email - xcrisarthur@gmail.com
+
+

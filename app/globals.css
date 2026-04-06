@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --tech-dark: #0f172a;
+  --tech-slate: #1e293b;
+  --nature-forest: #166534;
+  --nature-earth: #14532d;
+  --energy-orange: #ea580c;
+  --energy-amber: #f59e0b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-body text-slate-200 antialiased;
+  background-color: var(--tech-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.glass-nav {
+  @apply bg-tech-slate/55 backdrop-blur-xl border border-white/10 shadow-lg shadow-black/25;
+}
+
+.glass-pill {
+  @apply bg-tech-slate/45 backdrop-blur-md border border-white/10 shadow-md shadow-black/15;
+}
+
+.glass-panel {
+  @apply rounded-2xl border border-white/10 bg-tech-slate/35 backdrop-blur-xl shadow-xl shadow-black/20;
+}
+
+.section-divider {
+  @apply h-px max-w-3xl mx-auto bg-gradient-to-r from-transparent via-nature-mint/25 to-transparent;
+}
+
+/* Section backgrounds */
+.section-tech {
+  @apply bg-tech-dark;
+}
+
+.section-nature {
+  background: linear-gradient(180deg, var(--tech-dark) 0%, var(--nature-earth) 100%);
+}
+
+.section-energy {
+  background: linear-gradient(180deg, var(--nature-earth) 0%, var(--tech-slate) 50%, var(--tech-dark) 100%);
+}
+
+/* Focus visible for accessibility */
+*:focus-visible {
+  @apply outline-2 outline-offset-2 outline-energy-orange;
+}
+
+.skip-link {
+  @apply sr-only;
+}
+.skip-link:focus {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--energy-orange);
+  color: white;
+  border-radius: 0.5rem;
+  clip: auto;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  margin: 0;
+}

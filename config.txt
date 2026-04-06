@@ -1,0 +1,257 @@
+# 2026-04-01 23:54:29 by RouterOS 7.18.2                                                                 
+# software id = I7WU-103A
+#
+# model = RB750Gr3
+# serial number = HJY0AH4GRZN
+/interface bridge
+add comment="LAN Bridge (Ports 3-5)" name=bridge-LAN protocol-mode=none
+/interface ethernet
+set [ find default-name=ether1 ] comment="ISP1 IFORTE" name=ether1-WAN1-IFORTE
+set [ find default-name=ether2 ] comment="ISP2 FIBER" name=ether2-WAN2-FIBER
+set [ find default-name=ether3 ] comment="LAN Port - FIXED ISP1"
+set [ find default-name=ether4 ] comment="LAN Port - FIXED ISP2"
+set [ find default-name=ether5 ] comment="LAN Port - Load Balanced"
+/interface list
+add name=WAN
+add name=LAN
+/ip pool
+add comment="DHCP Pool /22" name=pool-LAN ranges=172.16.0.100-172.16.3.254
+/ip dhcp-server
+add address-pool=pool-LAN interface=bridge-LAN lease-time=1d name=dhcp-LAN
+/queue tree
+add name=TOTAL_QUEUE parent=global priority=1
+add comment="Guaranteed Bandwidth for ERP" limit-at=10M max-limit=100M name=1.ERP_PRIORITY packet-mark=pkt_ERP parent=TOTAL_QUEUE priority=1
+add comment="Normal Traffic" name=8.GENERAL_TRAFFIC parent=TOTAL_QUEUE
+add comment="Priority users 172.16.0.10-255 (koneksi paling cepat/stabil)" limit-at=5M max-limit=50M name=2.PRIORITY_LAN packet-mark=pkt_PRIORITY_LAN parent=TOTAL_QUEUE \
+    priority=2
+add limit-at=2M max-limit=20M name=3.REALTIME packet-mark=pkt_REALTIME parent=TOTAL_QUEUE priority=3
+/routing table
+add fib name=to_WAN1
+add fib name=to_WAN2
+/interface bridge port
+add bridge=bridge-LAN interface=ether3
+add bridge=bridge-LAN interface=ether4
+add bridge=bridge-LAN interface=ether5
+/interface bridge settings
+set use-ip-firewall=yes
+/interface list member
+add interface=ether1-WAN1-IFORTE list=WAN
+add interface=ether2-WAN2-FIBER list=WAN
+add interface=bridge-LAN list=LAN
+/ip address
+add address=103.164.99.2/30 comment="WAN1 Public IP" interface=ether1-WAN1-IFORTE network=103.164.99.0
+add address=103.144.126.90/29 comment="WAN2 Public IP" interface=ether2-WAN2-FIBER network=103.144.126.88
+add address=172.16.0.1/22 comment="LAN Gateway (172.16.0.1 - 172.16.3.254)" interface=bridge-LAN network=172.16.0.0
+/ip arp
+add address=172.16.0.48 comment="MACBOOK CRIS - IT" interface=bridge-LAN published=yes
+/ip dhcp-server lease
+add address=172.16.0.10 comment="DVR HRD" mac-address=00:0E:53:37:6E:91 server=dhcp-LAN
+add address=172.16.0.11 comment="DVR SECURITY" mac-address=00:0E:53:33:50:E6 server=dhcp-LAN
+add address=172.16.0.12 comment="DVR PRODUKSI 1" mac-address=3C:1B:F8:42:74:3D server=dhcp-LAN
+add address=172.16.0.13 comment="DVR GUDANG JADI" mac-address=00:0E:53:33:52:59 server=dhcp-LAN
+add address=172.16.0.14 comment="DVR PRODUKSI 2" mac-address=00:0E:53:2A:DD:0D server=dhcp-LAN
+add address=172.16.0.15 comment="FINGER PRINTSEWING / QC" mac-address=00:17:61:10:53:A6 server=dhcp-LAN
+add address=172.16.0.16 comment="FINGERPRINT ACS / QCR" mac-address=00:17:61:10:53:AB server=dhcp-LAN
+add address=172.16.0.17 comment="FINGERPRINT KAWAT" mac-address=00:17:61:10:7A:9B server=dhcp-LAN
+add address=172.16.0.18 comment="FINGERPRINT OFFICE" mac-address=00:17:61:11:CE:DD server=dhcp-LAN
+add address=172.16.0.19 comment="PC REKAP ABSENSI IT" mac-address=00:1E:58:3E:6E:C7 server=dhcp-LAN
+add address=172.16.0.20 comment="DVR KAWAT" mac-address=BC:32:5F:4A:2C:81 server=dhcp-LAN
+add address=172.16.0.21 comment="DVR ICU" mac-address=00:0E:53:36:94:0D server=dhcp-LAN
+add address=172.16.0.22 comment="FINGERPRINT ANABA" mac-address=00:17:61:13:21:F8 server=dhcp-LAN
+add address=172.16.0.23 comment="DVR PRODUKSI 2 - HIK VISION" mac-address=54:8C:81:25:48:60 server=dhcp-LAN
+add address=172.16.0.24 comment="DVR PPIC BEKASI" mac-address=00:0E:53:34:A6:6F server=dhcp-LAN
+add address=172.16.0.25 comment="DiskStation Manager Synology" mac-address=90:09:D0:02:09:A4 server=dhcp-LAN
+add address=172.16.0.26 comment="SERVER UBUNTU MKP BEKASI" mac-address=D8:D0:90:0E:E9:92 server=dhcp-LAN
+add address=172.16.0.155 comment="PRINTER QC AQUARIUM - EPSON L3250" mac-address=E0:BB:9E:8E:BA:DB server=dhcp-LAN
+add address=172.16.0.53 comment="HP CRIST IT" mac-address=76:19:F7:BF:29:84 server=dhcp-LAN use-src-mac=yes
+add address=172.16.0.54 comment="LAPTOP ACER CRIST IT" mac-address=08:97:98:ED:13:0A server=dhcp-LAN
+add address=172.16.0.35 comment="LAPTOP DINI - ACS" mac-address=24:D0:DF:B5:A9:84 server=dhcp-LAN
+add address=172.16.0.32 comment="LAPTOP DELL RATIH - ACS" mac-address=34:02:86:6C:92:BA server=dhcp-LAN
+add address=172.16.0.51 comment="PC AIO WULAN - AFA" mac-address=9C:2A:70:35:9D:65 server=dhcp-LAN
+add address=172.16.0.57 comment="MACBOOK AIR 2020 CRIST IT" mac-address=5E:DC:B7:0F:7B:F5 server=dhcp-LAN
+add address=172.16.2.39 comment="PRINTER L3150 RND PAK TIKNO" mac-address=E0:BB:9E:F2:15:D2 server=dhcp-LAN
+add address=172.16.0.228 client-id=1:98:3:8e:c7:fc:51 comment="TPLINK Archer C54 - Access Point Ruang Serba Guna" mac-address=98:03:8E:C7:FC:51 server=dhcp-LAN
+add address=172.16.0.49 client-id=1:40:ed:0:4a:40:e2 comment="TPLINK Archer C54 - Access Point Luxury" mac-address=40:ED:00:4A:40:E2 server=dhcp-LAN
+add address=172.16.1.129 client-id=1:fc:ec:da:e:ab:f5 comment="UNIFI - Access Point QC AQUARIUM" mac-address=FC:EC:DA:0E:AB:F5 server=dhcp-LAN
+add address=172.16.0.212 client-id=1:64:c6:d2:19:57:d6 comment="PRINTER GBB L1957D6" mac-address=64:C6:D2:19:57:D6 server=dhcp-LAN
+add address=172.16.0.47 client-id=1:a4:d1:8c:eb:29:c8 comment="LAPTOP DHANI - RND" mac-address=A4:D1:8C:EB:29:C8 server=dhcp-LAN
+add address=172.16.0.45 client-id=1:b4:2e:99:2e:67:9a comment="PC TIKNO RND - RND" mac-address=B4:2E:99:2E:67:9A server=dhcp-LAN
+add address=172.16.2.25 client-id=1:fc:ec:da:6:9:9d comment="UNIFI - Access Point GBB" mac-address=FC:EC:DA:06:09:9D server=dhcp-LAN
+add address=172.16.0.31 client-id=1:80:2b:f9:3c:5e:df comment="LAPTOP SOBUR - GBB" mac-address=80:2B:F9:3C:5E:DF server=dhcp-LAN
+add address=172.16.0.43 client-id=1:a4:d1:8c:df:c2:d0 comment="LAPTOP HERIYADI - GBJ" mac-address=A4:D1:8C:DF:C2:D0 server=dhcp-LAN
+add address=172.16.0.33 comment="LAPTOP NENA - ACS" mac-address=5C:EA:1D:19:84:C9 server=dhcp-LAN
+add address=172.16.0.41 comment="PC NANANG - GBJ + PRINTER" mac-address=74:D4:35:4F:97:2A server=dhcp-LAN
+add address=172.16.0.42 comment="LAPTOP NANANG - GBJ" mac-address=5C:EA:1D:8E:41:5D server=dhcp-LAN
+add address=172.16.0.27 client-id=1:38:f9:d3:43:d4:bd comment="LAPTOP SHANTY - GBB" mac-address=38:F9:D3:43:D4:BD server=dhcp-LAN
+add address=172.16.0.34 client-id=1:74:d4:35:4c:62:4 comment="PC RINNO GEDE - ACS + PRINTER" mac-address=74:D4:35:4C:62:04 server=dhcp-LAN
+add address=172.16.0.28 comment="LAPTOP ZAINAB - GBB" mac-address=B4:6B:FC:43:BB:29 server=dhcp-LAN
+add address=172.16.0.38 comment="LAPTOP IPUL - ACS" mac-address=5C:93:A2:8B:21:FF server=dhcp-LAN
+add address=172.16.0.30 client-id=1:98:1:a7:db:d8:7d comment="LAPTOP RIZKI - GBB" mac-address=98:01:A7:DB:D8:7D server=dhcp-LAN
+add address=172.16.0.29 client-id=1:c0:38:96:98:d8:c5 comment="LAPTOP MEDI - GBB" mac-address=C0:38:96:98:D8:C5 server=dhcp-LAN
+add address=172.16.0.44 client-id=1:50:3e:aa:2:73:19 comment="PC MUKLIS - GBJ" mac-address=50:3E:AA:02:73:19 server=dhcp-LAN
+add address=172.16.0.55 client-id=1:14:7f:ce:ac:b6:99 comment="Laptop Pak Billy" mac-address=14:7F:CE:AC:B6:99 server=dhcp-LAN
+add address=172.16.0.36 client-id=1:44:6d:57:37:2d:fe comment="LAPTOP QORY - ACS" mac-address=44:6D:57:37:2D:FE server=dhcp-LAN
+add address=172.16.0.40 client-id=1:b4:6b:fc:f9:53:cb comment="LAPTOP RANI - ACS" mac-address=B4:6B:FC:F9:53:CB server=dhcp-LAN
+add address=172.16.0.58 client-id=1:d4:61:9d:16:33:70 comment="LAPTOP TAWFIQ AKBAR - DELIVERY" mac-address=D4:61:9D:16:33:70 server=dhcp-LAN
+add address=172.16.2.132 client-id=1:9c:5:d6:a8:1c:65 comment="UNIFI - Access Point ACS" mac-address=9C:05:D6:A8:1C:65 server=dhcp-LAN
+add address=172.16.2.136 client-id=1:9c:5:d6:a8:ce:a5 comment="UNIFI - Access Point AFA" mac-address=9C:05:D6:A8:CE:A5 server=dhcp-LAN
+add address=172.16.2.41 client-id=1:f4:e2:c6:fd:86:45 comment="UNIFI - Access Point ITS" mac-address=F4:E2:C6:FD:86:45 server=dhcp-LAN
+add address=172.16.0.37 client-id=1:60:45:cb:69:cc:e3 comment="PC AGUS SULAIMAN - ACS" mac-address=60:45:CB:69:CC:E3 server=dhcp-LAN
+add address=172.16.0.39 client-id=1:80:2b:f9:3c:81:db comment="LAPTOP RIDWAN - ACS" mac-address=80:2B:F9:3C:81:DB server=dhcp-LAN
+add address=172.16.0.46 client-id=1:10:40:f3:ee:89:14 comment="LAPTOP FIRDAUS - RND" mac-address=10:40:F3:EE:89:14 server=dhcp-LAN
+add address=172.16.0.52 client-id=1:98:2c:bc:49:7e:f1 comment="LAPTOP SITI - ACS" mac-address=98:2C:BC:49:7E:F1 server=dhcp-LAN
+add address=172.16.0.48 client-id=1:3c:22:fb:67:59:42 comment="LAPTOP CRISTIANTO - IT" mac-address=3C:22:FB:67:59:42 server=dhcp-LAN
+add address=172.16.1.239 client-id=1:64:c6:d2:2b:7c:f2 comment="PRINTER DIREKSI L3250" mac-address=64:C6:D2:2B:7C:F2 server=dhcp-LAN
+add address=172.16.0.56 client-id=1:80:95:3a:71:4d:1f comment="HP DHANI - RND" mac-address=80:95:3A:71:4D:1F server=dhcp-LAN
+add address=172.16.0.50 client-id=1:1c:83:41:e6:df:b9 comment="PC AIO YUNI - AFA" mac-address=1C:83:41:E6:DF:B9 server=dhcp-LAN
+add address=172.16.1.168 client-id=1:dc:cd:2f:4e:24:ca comment="PRINTER L4160 IT SUPPORT" mac-address=DC:CD:2F:4E:24:CA server=dhcp-LAN
+add address=172.16.0.64 client-id=1:40:6a:8e:ad:dd:6c comment="CCTV CAMERA 360 - MAKAM" mac-address=40:6A:8E:AD:DD:6C server=dhcp-LAN
+add address=172.16.1.66 client-id=1:50:57:9c:80:ab:c comment="PRINTER L3150 RND MEETING ROOM" mac-address=50:57:9C:80:AB:0C server=dhcp-LAN
+add address=172.16.0.59 client-id=1:a8:86:dd:9d:55:e2 comment="LAPTOP ZACKY - QC AQUARIUM" mac-address=A8:86:DD:9D:55:E2 server=dhcp-LAN
+add address=172.16.0.61 client-id=1:f0:3:8c:cd:12:3b comment="LAPTOP KIKY - QC AQUARIUM" mac-address=F0:03:8C:CD:12:3B server=dhcp-LAN
+add address=172.16.0.60 client-id=1:5c:5f:67:3c:97:2c comment="LAPTOP HENDRIKUS - QC AQUARIUM" mac-address=5C:5F:67:3C:97:2C server=dhcp-LAN
+add address=172.16.0.63 client-id=1:1c:36:bb:26:a5:9c comment="LAPTOP SUCIPTO - QC AQUARIUM" mac-address=1C:36:BB:26:A5:9C server=dhcp-LAN
+add address=172.16.0.62 client-id=1:48:bf:6b:d8:5d:3a comment="LAPTOP PRIDO - QC AQUARIUM" mac-address=48:BF:6B:D8:5D:3A server=dhcp-LAN
+add address=172.16.0.67 client-id=1:40:6a:8e:a4:59:24 comment="CAMERA CCTV 360 - RANGKA" mac-address=40:6A:8E:A4:59:24 server=dhcp-LAN
+add address=172.16.0.66 client-id=1:40:6a:8e:ad:e0:aa comment="CCTV CAMERA 360 - DOCK 6 POJOK" mac-address=40:6A:8E:AD:E0:AA server=dhcp-LAN
+add address=172.16.0.65 client-id=1:40:6a:8e:ad:e5:c1 comment="CAMERA CCTV 360 - DOCK 6" mac-address=40:6A:8E:AD:E5:C1 server=dhcp-LAN
+add address=172.16.0.84 client-id=1:60:e3:27:3:fb:9d comment="AGUS - ACS" mac-address=60:E3:27:03:FB:9D server=dhcp-LAN
+add address=172.16.0.75 client-id=1:74:d4:35:4f:95:7c comment="PC DESI - AFA" mac-address=74:D4:35:4F:95:7C server=dhcp-LAN
+add address=172.16.2.16 client-id=1:28:ee:52:3:48:5c mac-address=28:EE:52:03:48:5C server=dhcp-LAN
+add address=172.16.1.155 client-id=1:38:9d:92:d:c0:75 comment="PRINTER L405 RUANG BU TUTI PAJAK" mac-address=38:9D:92:0D:C0:75 server=dhcp-LAN
+add address=172.16.2.53 client-id=1:4:95:e6:fd:dc:20 mac-address=04:95:E6:FD:DC:20 server=dhcp-LAN
+add address=172.16.0.73 client-id=1:60:30:d4:7c:5b:10 comment="MACBOOK DIAH - AFA" mac-address=60:30:D4:7C:5B:10 server=dhcp-LAN
+add address=172.16.0.74 client-id=1:1c:1b:d:9b:7d:c4 comment="PC POJOK 1 - AFA" mac-address=1C:1B:0D:9B:7D:C4 server=dhcp-LAN
+add address=172.16.0.72 client-id=1:14:14:16:0:85:bc comment="AIO SHOFI - HRD" mac-address=14:14:16:00:85:BC server=dhcp-LAN
+add address=172.16.0.79 client-id=1:5c:ea:1d:1a:75:9d comment="LAPTOP DELL ANGGIA - AFA" mac-address=5C:EA:1D:1A:75:9D server=dhcp-LAN
+add address=172.16.0.83 client-id=1:d4:61:9d:16:28:d8 comment="MACBOOK - AFA" mac-address=D4:61:9D:16:28:D8 server=dhcp-LAN
+add address=172.16.0.78 client-id=1:34:36:3b:8b:49:8 comment="MACBOOK WIRY - HRD" mac-address=34:36:3B:8B:49:08 server=dhcp-LAN
+add address=172.16.0.71 client-id=1:b0:6b:11:54:f2:1d comment="AIO SULAIMAN - HRD" mac-address=B0:6B:11:54:F2:1D server=dhcp-LAN
+add address=172.16.0.80 client-id=1:60:30:d4:81:c:3c comment="LAPTOP MACBOOK NOVITA - HRD" mac-address=60:30:D4:81:0C:3C server=dhcp-LAN
+add address=172.16.0.70 client-id=1:60:30:d4:65:1d:fc comment="MACBOOK IHSAN - AFA" mac-address=60:30:D4:65:1D:FC server=dhcp-LAN
+add address=172.16.0.81 client-id=1:74:e:a4:91:2e:42 comment="MACBOOK RIAN - AFA" mac-address=74:0E:A4:91:2E:42 server=dhcp-LAN
+add address=172.16.0.89 client-id=1:d0:81:7a:c5:3a:fe comment="MACBOOK KHUSNUL - AFA" mac-address=D0:81:7A:C5:3A:FE server=dhcp-LAN
+add address=172.16.0.85 client-id=1:48:bf:6b:f1:7a:12 comment="MACBOOK RIZKA - AFA" mac-address=48:BF:6B:F1:7A:12 server=dhcp-LAN
+add address=172.16.0.86 client-id=1:1c:36:bb:1e:a5:98 comment="MACBOOK MELINDA - AFA" mac-address=1C:36:BB:1E:A5:98 server=dhcp-LAN
+add address=172.16.0.76 client-id=1:fc:aa:14:5c:cd:5f comment="PC POJOK 2 - AFA" mac-address=FC:AA:14:5C:CD:5F server=dhcp-LAN
+add address=172.16.0.82 client-id=1:1c:36:bb:20:18:da comment="MACBOOK BUDI - AFA" mac-address=1C:36:BB:20:18:DA server=dhcp-LAN
+add address=172.16.0.77 client-id=1:d4:61:9d:15:5c:b0 comment="MACBOOK YANI - ACS" mac-address=D4:61:9D:15:5C:B0 server=dhcp-LAN
+add address=172.16.0.69 client-id=1:7e:63:ad:fc:7f:ef comment="HP IHSAN - AFA" mac-address=7E:63:AD:FC:7F:EF server=dhcp-LAN
+add address=172.16.0.68 client-id=1:38:f9:d3:30:e5:20 mac-address=38:F9:D3:30:E5:20 server=dhcp-LAN
+/ip dhcp-server network
+add address=172.16.0.0/22 comment="LAN Network Config" dns-server=172.16.0.1,8.8.8.8,1.1.1.1 gateway=172.16.0.1
+/ip dns
+set allow-remote-requests=yes servers=8.8.8.8,1.1.1.1
+/ip firewall address-list
+add address=172.16.0.0/22 list=LAN_NET
+add address=103.164.99.2 list=WAN_IP
+add address=103.144.126.90 list=WAN_IP
+add address=35.240.206.15 comment="Alita V2" list=ERP_SERVERS
+add address=202.137.0.226 comment="ERP JDE" list=ERP_SERVERS
+add address=172.16.0.0/24 comment="Priority users 172.16.0.10-255 (koneksi prioritas)" list=PRIORITY_USERS
+/ip firewall filter
+add action=accept chain=input comment="Allow Established/Related" connection-state=established,related
+add action=drop chain=input comment="Drop Invalid" connection-state=invalid
+add action=accept chain=input comment="Allow ICMP" protocol=icmp
+add action=accept chain=input comment="Allow Management from LAN" in-interface=bridge-LAN
+add action=accept chain=input comment="Allow Custom SSH from WAN" dst-port=22022 protocol=tcp
+add action=accept chain=input comment="Allow Custom Winbox from WAN" dst-port=8299 protocol=tcp
+add action=accept chain=input comment="Allow Custom WebSSL from WAN" dst-port=8443 protocol=tcp
+add action=accept chain=input comment="Allow WireGuard" dst-port=13231 protocol=udp
+add action=drop chain=input comment="Drop Everything Else"
+add action=fasttrack-connection chain=forward comment=FastTrack connection-state=established,related hw-offload=yes packet-mark=no-mark src-address-list=!PRIORITY_USERS
+add action=accept chain=forward comment="Allow Established/Related" connection-state=established,related
+add action=drop chain=forward comment="Drop Invalid" connection-state=invalid
+add action=accept chain=forward comment="Allow LAN to Internet" in-interface=bridge-LAN out-interface-list=WAN
+add action=accept chain=forward comment="Allow Port Forwarding" connection-nat-state=dstnat
+add action=drop chain=forward comment="Drop Everything Else"
+/ip firewall mangle
+add action=mark-connection chain=prerouting comment="Mark ERP Connections" dst-address-list=ERP_SERVERS new-connection-mark=conn_ERP
+add action=mark-packet chain=prerouting comment="Mark ERP Packets" connection-mark=conn_ERP new-packet-mark=pkt_ERP passthrough=no
+add action=mark-connection chain=prerouting comment="Mark JDE Ports" dst-port=8893-8897 new-connection-mark=conn_ERP protocol=tcp
+add action=mark-packet chain=prerouting connection-mark=conn_ERP dst-port=8893-8897 new-packet-mark=pkt_ERP passthrough=no protocol=tcp
+add action=accept chain=prerouting comment="Local Traffic Bypass" dst-address-list=LAN_NET
+add action=accept chain=prerouting comment="Hairpin NAT/Loopback Bypass" dst-address-list=WAN_IP
+add action=mark-connection chain=prerouting connection-mark=no-mark in-interface=ether1-WAN1-IFORTE new-connection-mark=WAN1_conn
+add action=mark-connection chain=prerouting connection-mark=no-mark in-interface=ether2-WAN2-FIBER new-connection-mark=WAN2_conn
+add action=mark-routing chain=output connection-mark=WAN1_conn new-routing-mark=to_WAN1
+add action=mark-routing chain=output connection-mark=WAN2_conn new-routing-mark=to_WAN2
+add action=mark-connection chain=prerouting comment="FORCE ETH3 -> WAN1" dst-address-list=!LAN_NET in-bridge-port=ether3 in-interface=bridge-LAN new-connection-mark=WAN1_conn
+add action=mark-connection chain=prerouting comment="FORCE ETH4 -> WAN2" dst-address-list=!LAN_NET in-bridge-port=ether4 in-interface=bridge-LAN new-connection-mark=WAN2_conn
+add action=mark-connection chain=prerouting connection-mark=WAN1_conn dst-address-list=!LAN_NET in-interface=bridge-LAN new-connection-mark=WAN1_conn
+add action=mark-connection chain=prerouting connection-mark=WAN2_conn dst-address-list=!LAN_NET in-interface=bridge-LAN new-connection-mark=WAN2_conn
+add action=mark-connection chain=prerouting connection-mark=no-mark dst-address-list=!LAN_NET in-interface=bridge-LAN new-connection-mark=WAN1_conn per-connection-classifier=\
+    src-address:2/0
+add action=mark-connection chain=prerouting connection-mark=no-mark dst-address-list=!LAN_NET in-interface=bridge-LAN new-connection-mark=WAN2_conn per-connection-classifier=\
+    src-address:2/1
+add action=mark-routing chain=prerouting connection-mark=WAN1_conn in-interface=bridge-LAN new-routing-mark=to_WAN1
+add action=mark-routing chain=prerouting connection-mark=WAN2_conn in-interface=bridge-LAN new-routing-mark=to_WAN2
+add chain=prerouting comment="Force ERP to WAN1" connection-mark=conn_ERP
+add chain=prerouting comment="WhatsApp/VoIP UDP" dst-port=3478-3479,19302-19309,50000-65535 protocol=udp
+add action=mark-packet chain=prerouting comment="Prioritas bandwidth: VIP src (WAN1 path)" connection-mark=WAN1_conn dst-address-list=!LAN_NET in-interface=bridge-LAN \
+    new-packet-mark=pkt_PRIORITY_LAN passthrough=no src-address-list=PRIORITY_USERS
+add action=mark-packet chain=prerouting comment="Prioritas bandwidth: VIP src (WAN2 path)" connection-mark=WAN2_conn dst-address-list=!LAN_NET in-interface=bridge-LAN \
+    new-packet-mark=pkt_PRIORITY_LAN passthrough=no src-address-list=PRIORITY_USERS
+/ip firewall nat
+add action=masquerade chain=srcnat comment="Masquerade WAN" out-interface-list=WAN
+add action=masquerade chain=srcnat comment="Hairpin NAT" dst-address=172.16.0.0/22 src-address=172.16.0.0/22
+add action=redirect chain=dstnat comment="Force DNS to Router" dst-port=53 in-interface=bridge-LAN protocol=udp to-ports=53
+add action=redirect chain=dstnat comment="Force DNS to Router" dst-port=53 in-interface=bridge-LAN protocol=tcp to-ports=53
+add action=dst-nat chain=dstnat comment="DVR HRD" dst-address-list=WAN_IP dst-port=11011 protocol=tcp to-addresses=172.16.0.10 to-ports=7076
+add action=dst-nat chain=dstnat comment="DVR SECURITY" dst-address-list=WAN_IP dst-port=11013 protocol=tcp to-addresses=172.16.0.11 to-ports=7070
+add action=dst-nat chain=dstnat comment="DVR PRODUKSI 1" dst-address-list=WAN_IP dst-port=11014 protocol=tcp to-addresses=172.16.0.12 to-ports=11014
+add action=dst-nat chain=dstnat comment="DVR GUDANG JADI" dst-address-list=WAN_IP dst-port=11015 protocol=tcp to-addresses=172.16.0.13 to-ports=7001
+add action=dst-nat chain=dstnat comment="DVR PRODUKSI 2" dst-address-list=WAN_IP dst-port=11016 protocol=tcp to-addresses=172.16.0.23 to-ports=11016
+add action=dst-nat chain=dstnat comment="DVR ICU" dst-address-list=WAN_IP dst-port=11018 protocol=tcp to-addresses=172.16.0.21 to-ports=7075
+add action=dst-nat chain=dstnat comment="DVR KAWAT (Web)" dst-address-list=WAN_IP dst-port=11017 protocol=tcp to-addresses=172.16.0.20 to-ports=80
+add action=dst-nat chain=dstnat comment="DVR PPIC" dst-address-list=WAN_IP dst-port=11012 protocol=tcp to-addresses=172.16.0.24 to-ports=7075
+add action=dst-nat chain=dstnat comment="FP SEWING/QC" dst-address-list=WAN_IP dst-port=1 protocol=tcp to-addresses=172.16.0.15 to-ports=4370
+add action=dst-nat chain=dstnat comment="FP ACS/QCR" dst-address-list=WAN_IP dst-port=2 protocol=tcp to-addresses=172.16.0.16 to-ports=4370
+add action=dst-nat chain=dstnat comment="FP KAWAT" dst-address-list=WAN_IP dst-port=3 protocol=tcp to-addresses=172.16.0.17 to-ports=4370
+add action=dst-nat chain=dstnat comment="FP OFFICE" dst-address-list=WAN_IP dst-port=4 protocol=tcp to-addresses=172.16.0.18 to-ports=4370
+add action=dst-nat chain=dstnat comment="FP ANABA" dst-address-list=WAN_IP dst-port=5 protocol=tcp to-addresses=172.16.0.22 to-ports=4370
+add action=dst-nat chain=dstnat comment="Synology DSM" dst-address-list=WAN_IP dst-port=5000 protocol=tcp to-addresses=172.16.0.25 to-ports=5000
+add action=dst-nat chain=dstnat comment="Ubuntu SSH" dst-address-list=WAN_IP dst-port=2222 protocol=tcp to-addresses=172.16.0.26 to-ports=22
+add action=dst-nat chain=dstnat comment="Ubuntu HTTP" dst-address-list=WAN_IP dst-port=80 protocol=tcp to-addresses=172.16.0.26 to-ports=80
+add action=dst-nat chain=dstnat comment="Ubuntu HTTPS" dst-address-list=WAN_IP dst-port=443 protocol=tcp to-addresses=172.16.0.26 to-ports=443
+add action=dst-nat chain=dstnat comment="Ubuntu App" dst-address-list=WAN_IP dst-port=1101 protocol=tcp to-addresses=172.16.0.26 to-ports=1101
+add action=dst-nat chain=dstnat comment="DVR HRD via Fiber" dst-address=103.144.126.90 dst-port=11011 protocol=tcp to-addresses=172.16.0.10 to-ports=7076
+add action=dst-nat chain=dstnat comment="DVR SECURITY via Fiber" dst-address=103.144.126.90 dst-port=11013 protocol=tcp to-addresses=172.16.0.11 to-ports=7070
+add action=dst-nat chain=dstnat comment="DVR PRODUKSI 1 via Fiber" dst-address=103.144.126.90 dst-port=11014 protocol=tcp to-addresses=172.16.0.12 to-ports=11014
+add action=dst-nat chain=dstnat comment="DVR GUDANG JADI via Fiber" dst-address=103.144.126.90 dst-port=11015 protocol=tcp to-addresses=172.16.0.13 to-ports=7001
+add action=dst-nat chain=dstnat comment="DVR PRODUKSI 2 via Fiber" dst-address=103.144.126.90 dst-port=11016 protocol=tcp to-addresses=172.16.0.23 to-ports=11016
+add action=dst-nat chain=dstnat comment="DVR KAWAT via Fiber" dst-address=103.144.126.90 dst-port=11017 protocol=tcp to-addresses=172.16.0.20 to-ports=80
+add action=dst-nat chain=dstnat comment="DVR ICU via Fiber" dst-address=103.144.126.90 dst-port=11018 protocol=tcp to-addresses=172.16.0.21 to-ports=7075
+add action=dst-nat chain=dstnat comment="FINGERPRINT ANABA via Fiber" dst-address=103.144.126.90 dst-port=5 protocol=tcp to-addresses=172.16.0.22 to-ports=4370
+add action=dst-nat chain=dstnat comment="DVR PPIC BEKASI via Fiber" dst-address=103.144.126.90 dst-port=11012 protocol=tcp to-addresses=172.16.0.24 to-ports=7075
+/ip route
+add comment="Canary WAN1" dst-address=8.8.8.8 gateway=103.164.99.1 scope=10
+add comment="Canary WAN2" dst-address=1.1.1.1 gateway=103.144.126.89 scope=10
+add check-gateway=ping distance=1 dst-address=0.0.0.0/0 gateway=8.8.8.8 routing-table=to_WAN1 target-scope=11
+add check-gateway=ping distance=2 dst-address=0.0.0.0/0 gateway=1.1.1.1 routing-table=to_WAN1 target-scope=11
+add check-gateway=ping distance=1 dst-address=0.0.0.0/0 gateway=1.1.1.1 routing-table=to_WAN2 target-scope=11
+add check-gateway=ping distance=2 dst-address=0.0.0.0/0 gateway=8.8.8.8 routing-table=to_WAN2 target-scope=11
+add check-gateway=ping comment="WAN1 Main Route" disabled=no distance=1 dst-address=0.0.0.0/0 gateway=8.8.8.8 routing-table=main scope=30 suppress-hw-offload=no target-scope=\
+    11
+add check-gateway=ping comment="WAN2 Backup Route" disabled=no distance=2 dst-address=0.0.0.0/0 gateway=1.1.1.1 routing-table=main scope=30 suppress-hw-offload=no \
+    target-scope=11
+/ip service
+set telnet disabled=yes
+set ftp disabled=yes
+set www disabled=yes
+set ssh disabled=yes port=22022
+set www-ssl disabled=no port=8443
+set api disabled=yes
+set winbox port=8299
+set api-ssl disabled=yes
+/system clock
+set time-zone-name=Asia/Jakarta
+/system identity
+set name=MassindoBEKASI-RB750GR3
+/system note
+set show-at-login=no
+/tool netwatch
+add comment="Check WAN1 (IFORTE)" down-script="/ip route set [find comment=\"WAN1 Main Route\"] disabled=yes" host=8.8.8.8 interval=10s timeout=2s type=simple up-script=\
+    "/ip route set [find comment=\"WAN1 Main Route\"] disabled=no"
+add comment="Check WAN2 (FIBER)" down-script="/ip route set [find comment=\"WAN2 Backup Route\"] disabled=yes" host=1.1.1.1 interval=10s timeout=2s type=simple up-script=\
+    "/ip route set [find comment=\"WAN2 Backup Route\"] disabled=no"
