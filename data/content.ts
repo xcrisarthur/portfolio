@@ -8,13 +8,13 @@ export const siteConfig = {
   title: "IT",
   company: "PT Massindo Karya Prima - Currently Working",
   tagline: "Technical Support · Programming · Networking & Cybersecurity",
-  bio: "Nama Saya Cristianto Tri Arthurito. Panggilan saya Cris atau Arthur. Saya lulusan S1 Teknik Informatika dari Universitas Kristen Maranatha dengan IPK 3.67 (predikat cumlaude). Sangat menyukai pemrograman dan pengembangan web, aktif mengeksplorasi teknologi terbaru, serta memiliki kemampuan adaptasi dan rasa ingin tahu tinggi. Pengalaman saya mencakup IT support, full stack development, hingga simulasi red team & penetration testing.",
+  bio: "Halo, saya Cristianto Tri Arthurito, biasa dipanggil Arthur. Saya adalah lulusan Sarjana Teknik Informatika dari Universitas Kristen Maranatha dengan predikat cumlaude (IPK 3,67). Memiliki minat besar dalam pemrograman dan pengembangan web, saya adalah pribadi yang adaptif dan selalu antusias mengeksplorasi teknologi terbaru. Pengalaman profesional saya mencakup peran sebagai IT Support, Full Stack Developer, hingga simulasi penetration testing.",
   email: "xcrisarthur@gmail.com",
   phone: "+62 812 3456 7890",
   location: "Jakarta, Indonesia",
   instagram: "https://instagram.com/cristianto",
   linkedin: "https://linkedin.com/in/cristianto-tri-arthurito",
-  profileImage: img(400, 400, "profile"),
+  profileImage: "/images/photodiri1.png",
 };
 
 export const experiences = [
@@ -24,8 +24,8 @@ export const experiences = [
     role: "Staff IT -> Programmer, Network Engineer, & Technical Support",
     period: "Oct2025 – Sekarang",
     description:
-      "Mengelola infrastruktur IT perusahaan, support pengguna internal, pemeliharaan jaringan, serta membantu pengembangan sistem pendukung operasional. Terlibat dalam perbaikan proses, dokumentasi, dan upaya peningkatan efisiensi layanan IT. Saya juga bertanggung jawab untuk memelihara dan mengelola perangkat elektronik dan infrastruktur TI perusahaan. Hal ini termasuk mengawasi instalasi, konfigurasi, dan pemecahan masalah perangkat keras dan perangkat lunak, memastikan semuanya berjalan secara efisien dan aman. Peran saya juga melibatkan pembaruan rutin dan pemeliharaan preventif untuk meminimalkan waktu henti dan memaksimalkan kinerja. ",
-    images: [img(900, 600, "exp1a"), img(900, 600, "exp1b")],
+      "Sebagai IT Staff di PT Massindo Karya Prima, saya berperan sebagai jembatan antara teknologi dan efisiensi bisnis. Saya memiliki tanggung jawab lintas fungsi yang mencakup pengembangan fitur website internal sebagai Programmer, hingga pengelolaan jaringan berskala luas sebagai Network Engineer. Salah satu pencapaian utama saya adalah melakukan modernisasi infrastruktur melalui migrasi sistem ke MikroTik untuk menciptakan jaringan yang lebih tangguh dengan failover otomatis. Selain itu, saya sangat bersemangat dalam mendorong digitalisasi di area manufaktur, mengubah proses bisnis konvensional menjadi solusi digital yang lebih produktif. Bagi saya, memberikan dukungan teknis terbaik bagi pengguna adalah kunci utama kelancaran operasional perusahaan setiap harinya.",
+    images: ["/images/mkp1.jpg", "/images/mkp2.jpg"],
   },
   {
     id: "2",
@@ -33,8 +33,8 @@ export const experiences = [
     role: "Staff IT -> Programmer & Technical Support",
     period: "Feb 2025 – Mei 2025",
     description:
-      "Berperan sebagai anggota Staf TI untuk pengembangan dan peningkatan sistem sesuai kebutuhan perusahaan. Mendukung implementasi solusi perangkat lunak, serta memelihara dan mengelola infrastruktur TI (instalasi, konfigurasi, troubleshooting) dengan pemeliharaan preventif untuk meminimalkan waktu henti. Saya juga bertanggung jawab untuk memelihara dan mengelola perangkat elektronik dan infrastruktur TI perusahaan. Hal ini termasuk mengawasi instalasi, konfigurasi, dan pemecahan masalah perangkat keras dan perangkat lunak, memastikan semuanya berjalan secara efisien dan aman. Peran saya juga melibatkan pembaruan rutin dan pemeliharaan preventif untuk meminimalkan waktu henti dan memaksimalkan kinerja. ",
-    images: [img(900, 600, "exp2a"), img(900, 600, "exp2b")],
+      "Sebagai Staf TI, fokus utama saya adalah mengembangkan dan mengoptimalkan sistem yang relevan dengan kebutuhan perusahaan guna memastikan operasional antar departemen berjalan efisien. Saya bekerja sama dengan para pemangku kepentingan untuk merancang serta mengimplementasikan solusi perangkat lunak yang mampu meningkatkan produktivitas bisnis. Selain aspek pengembangan, saya bertanggung jawab penuh atas pemeliharaan infrastruktur TI dan perangkat elektronik perusahaan. Hal ini mencakup instalasi, konfigurasi, hingga pemecahan masalah perangkat keras dan lunak secara preventif. Komitmen saya adalah memastikan seluruh sistem berjalan aman dengan performa maksimal dan waktu henti (downtime) yang minimal.",
+    images: ["/images/ysi1.jpg", "/images/ysi2.jpg"],
   },
   {
     id: "3",
@@ -42,8 +42,8 @@ export const experiences = [
     role: "Trainee Bootcamp (Red Team)",
     period: "Apr 2025 – Jun 2025",
     description:
-      "Mengikuti pelatihan intensif simulasi serangan nyata mencakup OSINT, scanning, exploitation, dan post-exploitation. Terlibat dalam praktik penetration testing terhadap website dan aplikasi Android, latihan Nmap/Metasploit, scripting (Python/Bash), serta penulisan laporan keamanan profesional.",
-    images: [img(900, 600, "exp3a"), img(900, 600, "exp3b")],
+      "Selama dua bulan di Cyberwolves Academy #5, saya mendalami dunia offensive security melalui simulasi serangan yang komprehensif. Saya mengasah kemampuan teknis dalam melakukan pengujian penetrasi pada aplikasi web dan Android, serta terbiasa bekerja di lingkungan Hacktrace Ranges. Dengan penguasaan tools seperti Nmap dan Metasploit, ditambah kemampuan scripting Python/Bash, saya belajar untuk tidak hanya menemukan celah keamanan, tetapi juga mendokumentasikannya menjadi laporan profesional yang bernilai bagi keamanan infrastruktur TI.",
+    images: ["/images/cysec1.jpg"],
   },
   {
     id: "4",
@@ -51,7 +51,7 @@ export const experiences = [
     role: "Full Stack Developer (Magang)",
     period: "Nov 2024 – Jan 2025",
     description:
-      "Mengembangkan layanan mikro dengan Next.js (frontend) dan Laravel (backend) untuk skalabilitas & keamanan sistem. Membangun situs profil berbasis WordPress Headless CMS dan Next.js, menerapkan SEO. Merancang arsitektur basis data PostgreSQL, optimasi kueri & pengindeksan, serta caching Redis. Mengimplementasikan autentikasi/otorisasi (JWT & OAuth2) serta logging/monitoring ELK Stack, dengan kolaborasi UI/UX menggunakan TailwindCSS dan Material-UI. ",
+      "Selama 3 bulan magang sebagai Full Stack Developer di PT Solusi Tiga Selaras, saya mendapatkan kesempatan berharga untuk menangani proyek-proyek strategis berskala nasional, seperti sistem manajemen kredit Adira Finance dan platform B2B Eiger. Saya fokus pada pengembangan aplikasi modern menggunakan tech stack Next.js dan Laravel. Selain membangun fitur, saya juga mendalami optimasi infrastruktur mulai dari manajemen database PostgreSQL, implementasi Redis untuk performa maksimal, hingga pengamanan data sensitif menggunakan JWT/OAuth2. Kolaborasi aktif dengan tim UI/UX dan penggunaan ELK Stack untuk monitoring sistem memberikan saya pemahaman mendalam tentang bagaimana membangun produk digital yang aman, stabil, dan berorientasi pada pengguna.",
     images: [img(900, 600, "exp4a"), img(900, 600, "exp4b")],
   },
   {
@@ -60,8 +60,8 @@ export const experiences = [
     role: "Information Technology Support Role",
     period: "Jul 2022 – Jan 2025",
     description:
-      "Mengelola infrastruktur TI laboratorium komputer: pemeliharaan perangkat keras, instalasi perangkat lunak, dan troubleshooting sistem operasi untuk memastikan 40+ komputer berfungsi optimal. Memberikan dukungan teknis kepada mahasiswa/dosen (Visual Studio, Eclipse, MySQL, tools pemrograman). Menyiapkan lingkungan pengembangan sesuai kurikulum dan menjalankan monitoring serta backup berkala.",
-    images: [img(900, 600, "exp5a"), img(900, 600, "exp5b")],
+      "Selama lebih dari dua setengah tahun mengabdi sebagai IT Support di Universitas Kristen Maranatha, saya belajar bahwa teknologi yang baik adalah teknologi yang selalu siap sedia. Saya bertanggung jawab penuh menjaga stabilitas infrastruktur laboratorium komputer agar 40+ unit PC selalu dalam kondisi prima untuk digunakan praktikum. Saya sangat menikmati peran dalam membantu rekan mahasiswa dan dosen dalam mengatasi kendala teknis pada berbagai tools pemrograman. Bagi saya, memastikan lingkungan belajar digital—mulai dari database hingga konfigurasi jaringan—berjalan tanpa hambatan adalah prioritas utama untuk mendukung keberhasilan proses belajar-mengajar di kampus.",
+    images: ["/images/staflab1.jpg"],
   },
   {
     id: "6",
@@ -69,8 +69,8 @@ export const experiences = [
     role: "Web Developer",
     period: "Sep 2023 – Jun 2024",
     description:
-      "Membangun sistem layanan mikro internal dengan Laravel (backend & frontend), termasuk modul HRIS (absensi, cuti, data karyawan) dan sistem inventaris terintegrasi. Mengembangkan REST API scalable/reusable, autentikasi JWT, antarmuka responsif, optimasi performa via Redis caching, antrian proses latar belakang, dan lazy loading. Menerapkan clean code (Repository Pattern, Service Layer), code review, unit testing, serta kolaborasi dengan HR & General Affair.",
-    images: [img(900, 600, "exp6a"), img(900, 600, "exp6b")],
+      "Selama 1 tahun 1 bulan di WIT, saya berkesempatan untuk mendalami ekosistem startup dengan membangun fondasi sistem internal perusahaan. Saya fokus pada pengembangan modul HRIS dan manajemen inventaris menggunakan Laravel, di mana saya tidak hanya sekadar menulis kode, tetapi juga memastikan sistem tersebut siap menghadapi pertumbuhan data. Saya menerapkan optimasi tingkat lanjut seperti Redis dan task scheduling untuk menjamin aplikasi tetap ringan. Melalui kolaborasi erat dengan departemen HR dan GA, saya berhasil mendigitalisasi proses bisnis yang sebelumnya manual menjadi sistem yang lebih transparan dan efisien. Pengalaman ini membentuk pola pikir saya untuk selalu menghadirkan solusi teknologi yang tepat guna dan berorientasi pada kemudahan pengguna.",
+    images: ["/images/wit1.jpg"],
   },
   {
     id: "7",
@@ -78,8 +78,8 @@ export const experiences = [
     role: "Anggota Divisi Akademik",
     period: "Feb 2023 – Sep 2023",
     description:
-      "Mengkoordinasikan acara pendidikan (seminar, lokakarya, pelatihan) untuk meningkatkan pemahaman akademis & teknis di bidang Teknologi Informasi. Mengundang ahli/profesional sebagai pembicara serta mengadakan kontes/kompetisi akademis untuk memotivasi anggota.",
-    images: [img(900, 600, "exp7a"), img(900, 600, "exp7b")],
+      "Selama masa jabatan saya di Divisi Akademik SEMAFIT, saya berfokus pada pengembangan ekosistem belajar yang dinamis bagi rekan-rekan mahasiswa Teknologi Informasi. Saya aktif mengoordinasikan berbagai seminar dan pelatihan teknis yang dirancang untuk menjembatani celah antara teori akademis dan kebutuhan industri terkini. Selain itu, saya berperan dalam membangun relasi dengan para profesional di bidang IT untuk hadir dan menginspirasi mahasiswa melalui sesi berbagi pengalaman. Melalui penyelenggaraan berbagai kontes akademis, saya juga berupaya memotivasi anggota untuk terus mengasah kemampuan teknis mereka sehingga siap menghadapi tantangan di arena yang lebih luas.",
+    images: ["/images/senat1.jpg"],
   },
   {
     id: "8",
@@ -87,8 +87,8 @@ export const experiences = [
     role: "Asisten Dosen (Web Dasar)",
     period: "Sep 2022 – Jan 2023",
     description:
-      "Berperan sebagai asisten dosen untuk mata kuliah web dasar: membantu mahasiswa yang menghadapi kesulitan, mengembangkan materi tambahan dan kegiatan interaktif, serta memberikan konsultasi dan umpan balik konstruktif untuk memperkuat pemahaman konsep.",
-    images: [img(900, 600, "exp8a"), img(900, 600, "exp8b")],
+      "Menjadi Asisten Dosen untuk mata kuliah Pemrograman Web Dasar di Universitas Kristen Maranatha adalah pengalaman yang sangat berkesan bagi saya. Saya tidak hanya berbagi ilmu teknis, tetapi juga belajar bagaimana menyampaikan konsep kompleks dengan cara yang mudah dipahami oleh rekan-rekan mahasiswa.Fokus utama saya adalah membantu mahasiswa yang mengalami kesulitan melalui pendekatan personal dan umpan balik yang membangun. Dengan berkolaborasi bersama dosen pengampu dalam mengembangkan materi yang interaktif, saya berusaha menciptakan lingkungan belajar yang suportif agar setiap mahasiswa dapat membangun pondasi yang kuat dalam dunia pengembangan web.",
+    images: ["/images/asdos1.jpg"],
   },
 ];
 
@@ -140,58 +140,25 @@ export const achievements = [
 export const runningEvents = [
   {
     id: "run",
-    name: "Lari: Ultra & Marathon",
+    name: "Ultra Trail Run BRODER 50KM",
     type: "run" as const,
-    distance: "Ultra marathon · Road run",
-    date: "Contoh: 2024",
-    result: "Finisher (contoh) · Konsisten latihan",
+    distance: "Ultra · Trail run",
+    date: "October 2025",
+    result: "Finisher · Konsisten latihan",
     description:
-      "Fokus membangun endurance, pacing, dan mental untuk menghadapi rute menantang, baik road maupun ultra.",
-    images: [img(900, 600, "run1a"), img(900, 600, "run1b"), img(900, 600, "run1c")],
-  },
-  {
-    id: "pb",
-    name: "History Personal Best Lari",
-    type: "pb" as const,
-    distance: "PB Road/Trail",
-    date: "Update berkala",
-    result: "PB 10K/21K/42K/50K (contoh)",
-    description:
-      "Catatan progres personal best—menjadi acuan strategi latihan, recovery, dan evaluasi teknik.",
-    images: [img(900, 600, "pb1a"), img(900, 600, "pb1b"), img(900, 600, "pb1c")],
-  },
-  {
-    id: "trail",
-    name: "Trail Run",
-    type: "trail" as const,
-    distance: "15K–25K",
-    date: "Contoh: 2023–2024",
-    result: "Finisher (contoh) · Nikmati medan alam",
-    description:
-      "Latihan menghadapi tanjakan, turunan, dan permukaan tidak rata untuk memperkuat stabilitas kaki dan core.",
-    images: [img(900, 600, "trail1a"), img(900, 600, "trail1b"), img(900, 600, "trail1c")],
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    images: ["/images/broder1.jpg", "/images/broder2.jpg", "/images/broder3.jpg"],
   },
   {
     id: "hiking",
     name: "Hiking",
     type: "hiking" as const,
     distance: "Day hike & multi-day",
-    date: "Contoh: 2023–2024",
+    date: "Contoh: 2024–2025",
     result: "Menikmati pemandangan + latihan stamina",
     description:
       "Mendaki gunung dan menikmati pemandangan alam. Beberapa gunung yang pernah didaki: Gede, Pangrango, Semeru, dan Rinjani.",
-    images: [img(900, 600, "hike1a"), img(900, 600, "hike1b"), img(900, 600, "hike1c")],
-  },
-  {
-    id: "swim",
-    name: "Renang & Recovery",
-    type: "swim" as const,
-    distance: "Endurance",
-    date: "Rutin (contoh)",
-    result: "Mendukung recovery & kebugaran",
-    description:
-      "Renang menjadi bagian recovery untuk menjaga kebugaran serta melatih stamina tanpa menambah beban impact berlebih.",
-    images: [img(900, 600, "swim1a"), img(900, 600, "swim1b"), img(900, 600, "swim1c")],
+    images: ["/images/hiking1.jpg", "/images/hiking2.jpg", "/images/hiking3.jpg"],
   },
   {
     id: "recovery",
@@ -202,7 +169,7 @@ export const runningEvents = [
     result: "Lebih siap untuk latihan berikutnya",
     description:
       "Menyeimbangkan kekuatan otot, mobilitas, dan fleksibilitas agar performa lari tetap stabil dan terhindar dari overuse.",
-    images: [img(900, 600, "rec1a"), img(900, 600, "rec1b"), img(900, 600, "rec1c")],
+    images: ["/images/rec1.JPG", "/images/rec2.JPG", "/images/rec3.jpg"],
   },
 ];
 

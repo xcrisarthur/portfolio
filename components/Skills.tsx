@@ -1,27 +1,30 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { skills } from "@/data/content";
+import { SectionHeading } from "@/components/SectionHeading";
+import { SectionCanvas } from "@/components/section3d/SectionCanvas";
+import { SkillsScene } from "@/components/section3d/SkillsScene";
 
 export function Skills() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section
       id="skills"
-      className="py-20 md:py-28 section-nature"
+      className="py-20 md:py-28 section-nature relative overflow-hidden"
       aria-labelledby="skills-heading"
     >
-      <div className="container mx-auto px-4">
-        <motion.h2
-          id="skills-heading"
-          className="font-heading text-3xl md:text-4xl font-bold text-white mb-3 text-center"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+      {!reduceMotion ? (
+        <SectionCanvas
+          className="absolute inset-0 opacity-50 pointer-events-none"
+          camera={{ position: [0, 0, 8], fov: 44, near: 0.1, far: 100 }}
         >
-          Skills & Kompetensi
-        </motion.h2>
-        <div className="section-divider mb-12" />
+          <SkillsScene />
+        </SectionCanvas>
+      ) : null}
+      <div className="container mx-auto px-4 relative z-10">
+        <SectionHeading id="skills-heading" title="Skills & Kompetensi" />
         <div className="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto">
           {skills.map((skill, i) => (
             <motion.span

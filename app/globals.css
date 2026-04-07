@@ -18,6 +18,10 @@ html {
 body {
   @apply font-body text-slate-200 antialiased;
   background-color: var(--tech-dark);
+  background-image:
+    radial-gradient(circle at top, rgba(245, 158, 11, 0.08), transparent 26%),
+    radial-gradient(circle at 80% 20%, rgba(34, 197, 94, 0.06), transparent 22%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(15, 23, 42, 1) 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -28,14 +32,24 @@ body {
 
 .glass-nav {
   @apply bg-tech-slate/55 backdrop-blur-xl border border-white/10 shadow-lg shadow-black/25;
+  box-shadow:
+    0 12px 45px rgba(2, 6, 23, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .glass-pill {
   @apply bg-tech-slate/45 backdrop-blur-md border border-white/10 shadow-md shadow-black/15;
+  box-shadow:
+    0 10px 30px rgba(2, 6, 23, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .glass-panel {
   @apply rounded-2xl border border-white/10 bg-tech-slate/35 backdrop-blur-xl shadow-xl shadow-black/20;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  box-shadow:
+    0 25px 80px rgba(2, 6, 23, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .section-divider {
@@ -44,15 +58,24 @@ body {
 
 /* Section backgrounds */
 .section-tech {
-  @apply bg-tech-dark;
+  background:
+    radial-gradient(circle at top, rgba(245, 158, 11, 0.07), transparent 24%),
+    radial-gradient(circle at 85% 22%, rgba(34, 197, 94, 0.05), transparent 20%),
+    linear-gradient(180deg, #0f172a 0%, #111827 100%);
 }
 
 .section-nature {
-  background: linear-gradient(180deg, var(--tech-dark) 0%, var(--nature-earth) 100%);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(245, 158, 11, 0.06), transparent 20%),
+    radial-gradient(circle at 80% 25%, rgba(34, 197, 94, 0.08), transparent 24%),
+    linear-gradient(180deg, var(--tech-dark) 0%, var(--nature-earth) 100%);
 }
 
 .section-energy {
-  background: linear-gradient(180deg, var(--nature-earth) 0%, var(--tech-slate) 50%, var(--tech-dark) 100%);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.08), transparent 18%),
+    radial-gradient(circle at 82% 18%, rgba(34, 197, 94, 0.05), transparent 18%),
+    linear-gradient(180deg, var(--nature-earth) 0%, var(--tech-slate) 50%, var(--tech-dark) 100%);
 }
 
 /* Focus visible for accessibility */
